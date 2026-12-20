@@ -18,10 +18,11 @@ def main():
     project_endpoint = os.getenv("PROJECT_ENDPOINT")
     model_deployment = os.getenv("MODEL_DEPLOYMENT_NAME")
     api_key = os.getenv("AZURE_API_KEY")
+    tenant_id = os.getenv("AZURE_TENANT_ID")
 
     # Connect to the project client
     with (
-        InteractiveBrowserCredential(tenant_id="d6dce216-f9d1-4745-82e8-b656b01e5162") as credential,
+        InteractiveBrowserCredential(tenant_id=enant_id) as credential,
         AIProjectClient(endpoint=project_endpoint, credential=credential) as project_client,
         project_client.get_openai_client() as openai_client,
     ):
